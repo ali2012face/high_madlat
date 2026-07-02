@@ -1,0 +1,11 @@
+RewriteEngine On
+RewriteBase /high_madlat/
+
+# تحويل الروابط القديمة morecategories.php و pageDetails.php
+RewriteCond %{QUERY_STRING} ^id=([0-9]+)$
+RewriteRule ^(morecategories|pageDetails)\.php$ page.php?file=$1&id=%1 [L,QSA]
+
+# أي رابط نظيف يحول إلى page.php
+RewriteCond %{REQUEST_FILENAME} !-f
+RewriteCond %{REQUEST_FILENAME} !-d
+RewriteRule ^(.+)$ page.php?slug=$1 [L,QSA]
